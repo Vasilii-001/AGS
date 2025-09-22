@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoGo Service — Ваш личный СТО</title>
+  <style>
+    body {margin: 0;font-family: 'Arial', sans-serif;background: #f5f5f5;color: #333;}
+    header {
+      background: url('car-bg.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    header h1, header p, header .btn {
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {font-size: 42px;margin: 0;}
+    header p {font-size: 20px;margin: 10px 0;}
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 25px;
+      background: #ff9900;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {background: #e68900;}
+    section {padding: 50px 20px;max-width: 1000px;margin: auto;}
+    h2 {text-align: center;color: #004aad;margin-bottom: 30px;}
+    .features {display: flex;flex-wrap: wrap;justify-content: space-around;text-align: center;}
+    .feature {flex: 1 1 250px;margin: 10px;padding: 20px;background: white;border-radius: 10px;box-shadow: 0 4px 10px rgba(0,0,0,0.1);transition: 0.3s;}
+    .feature:hover {transform: translateY(-5px);}
+    .feature img {width: 60px;margin-bottom: 15px;}
+    .services {display: grid;grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));gap: 20px;}
+    .service {background: white;padding: 20px;border-radius: 10px;text-align: center;box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+    .service img {width: 60px;margin-bottom: 15px;}
+    form {background: white;padding: 30px;border-radius: 10px;box-shadow: 0 4px 10px rgba(0,0,0,0.1);max-width: 500px;margin: auto;}
+    form input, form select, form button {
+      width: 100%;padding: 12px;margin: 10px 0;border: 1px solid #ccc;border-radius: 5px;
+    }
+    form button {
+      background: #004aad;color: white;font-weight: bold;border: none;cursor: pointer;transition: 0.3s;
+    }
+    form button:hover {background: #003580;}
+    footer {text-align: center;padding: 20px;background: #222;color: #aaa;margin-top: 40px;}
+    .floating-btn {
+      position: fixed;bottom: 20px;right: 20px;background: #ff9900;color: white;
+      padding: 15px 20px;border-radius: 50px;text-decoration: none;font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);transition: 0.3s;
+    }
+    .floating-btn:hover {background: #e68900;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ваш личный СТО — там, где удобно!</h1>
+    <p>Мобильное ТО и ремонт прямо у дома или в офисе</p>
+    <a href="#booking" class="btn">🚗 Вызвать мастера</a>
+  </header>
+
+  <section>
+    <h2>Почему выбирают AutoGo Service</h2>
+    <div class="features">
+      <div class="feature">
+        <img src="icon-time.png" alt="Экономия времени">
+        <h3>Экономия времени</h3>
+        <p>Мы приезжаем к вам — не нужно ехать на СТО</p>
+      </div>
+      <div class="feature">
+        <img src="icon-money.png" alt="Фиксированные цены">
+        <h3>Фиксированные цены</h3>
+        <p>Прозрачные и честные расценки без накруток</p>
+      </div>
+      <div class="feature">
+        <img src="icon-quality.png" alt="Гарантия качества">
+        <h3>Гарантия качества</h3>
+        <p>Гарантия на все работы и установленные детали</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Наши услуги</h2>
+    <div class="services">
+      <div class="service">
+        <img src="icon-oil.png" alt="Замена масла">
+        <h3>Замена масла и фильтров</h3>
+        <p>от 1500 ₽</p>
+      </div>
+      <div class="service">
+        <img src="icon-diagnose.png" alt="Диагностика">
+        <h3>Диагностика электрооборудования</h3>
+      </div>
+      <div class="service">
+        <img src="icon-battery.png" alt="Аккумулятор">
+        <h3>Замена аккумулятора</h3>
+      </div>
+      <div class="service">
+        <img src="icon-light.png" alt="Лампы">
+        <h3>Замена ламп и щёток</h3>
+      </div>
+      <div class="service">
+        <img src="icon-road.png" alt="Помощь на дороге">
+        <h3>Выездная помощь</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2>Онлайн-запись</h2>
+    <form id="whatsappForm">
+      <input type="text" id="name" placeholder="Ваше имя" required>
+      <input type="tel" id="phone" placeholder="Телефон" required>
+      <select id="service" required>
+        <option value="">Выберите услугу</option>
+        <option>Замена масла и фильтров</option>
+        <option>Диагностика электрооборудования</option>
+        <option>Замена аккумулятора</option>
+        <option>Замена ламп/щёток</option>
+        <option>Выездная помощь</option>
+      </select>
+      <input type="date" id="date" required>
+      <button type="submit">🚗 Записаться</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>📞 +7 (900) 204-19-96 | WhatsApp | VK</p>
+    <p>© 2025 AutoGo Service, Екатеринбург</p>
+  </footer>
+
+  <a href="#booking" class="floating-btn">🚗 Вызвать мастера</a>
+
+  <script>
+  document.getElementById("whatsappForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    
+    let message = `Здравствуйте! Хочу записаться на услугу.%0AИмя: ${name}%0AТелефон: ${phone}%0AУслуга: ${service}%0AДата: ${date}`;
+    
+    window.open(`https://wa.me/79002041996?text=${message}`, "_blank");
+  });
+  </script>
+</body>
+</html>
